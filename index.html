@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>가위바위보 게임 / 石头剪刀布游戏</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-decoration" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <main class="game-container">
+    <header class="game-header">
+      <div class="title-badge">✨ 미니 게임 / 趣味小游戏</div>
+      <h1 class="game-title">가위바위보 게임 / 石头剪刀布游戏</h1>
+      <p class="game-subtitle">원하는 손동작을 골라 컴퓨터와 대결해 보세요! / 请选择你的手势，与电脑一决胜负！</p>
+    </header>
+
+    <!-- Scoreboard -->
+    <section class="scoreboard" aria-label="점수판 / 比分板">
+      <div class="score-card score-player">
+        <span class="score-label">플레이어 / 玩家</span>
+        <strong class="score-value" id="player-score">0</strong>
+      </div>
+
+      <div class="score-center">
+        <div class="round-pill">
+          <span class="round-label">라운드 / 回合</span>
+          <strong class="round-value" id="round-count">0</strong>
+        </div>
+        <div class="draw-pill">
+          <span>무승부 / 平局:</span>
+          <strong id="draw-score">0</strong>
+        </div>
+      </div>
+
+      <div class="score-card score-computer">
+        <span class="score-label">컴퓨터 / 电脑</span>
+        <strong class="score-value" id="computer-score">0</strong>
+      </div>
+    </section>
+
+    <!-- Battle Stage -->
+    <section class="arena" aria-label="대결 무대 / 对战区域">
+      <div class="fighter-card" id="player-card">
+        <span class="fighter-tag">플레이어 / 玩家</span>
+        <div class="hand-stage" id="player-hand" aria-live="polite">
+          <span class="hand-emoji">❔</span>
+        </div>
+        <span class="hand-name" id="player-choice-text">선택 대기 / 等待选择</span>
+      </div>
+
+      <div class="vs-badge" aria-hidden="true">VS</div>
+
+      <div class="fighter-card" id="computer-card">
+        <span class="fighter-tag">컴퓨터 / 电脑</span>
+        <div class="hand-stage" id="computer-hand" aria-live="polite">
+          <span class="hand-emoji">❔</span>
+        </div>
+        <span class="hand-name" id="computer-choice-text">선택 대기 / 等待选择</span>
+      </div>
+    </section>
+
+    <!-- Result Banner -->
+    <section class="result-banner" id="result-banner" aria-live="polite">
+      <p class="result-title" id="result-title">게임을 시작해 보세요! / 开始游戏吧！</p>
+      <p class="result-detail" id="result-detail">아래 버튼을 눌러 손동작을 선택하세요 / 请点击下方按钮选择出拳</p>
+    </section>
+
+    <!-- Choice Controls -->
+    <section class="choices" aria-label="손동작 선택 / 选择手势">
+      <button type="button" class="choice-btn choice-scissors" data-choice="scissors">
+        <span class="choice-icon" aria-hidden="true">✌️</span>
+        <span class="choice-label">가위 / 剪刀</span>
+      </button>
+
+      <button type="button" class="choice-btn choice-rock" data-choice="rock">
+        <span class="choice-icon" aria-hidden="true">✊</span>
+        <span class="choice-label">바위 / 石头</span>
+      </button>
+
+      <button type="button" class="choice-btn choice-paper" data-choice="paper">
+        <span class="choice-icon" aria-hidden="true">✋</span>
+        <span class="choice-label">보 / 布</span>
+      </button>
+    </section>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button type="button" class="restart-btn" id="restart-btn">
+        <span aria-hidden="true">🔄</span>
+        <span>다시 시작 / 重新开始</span>
+      </button>
+    </div>
+
+    <!-- Round History -->
+    <section class="history-section" aria-label="라운드 기록 / 回合记录">
+      <div class="history-header">
+        <h2 class="history-title">매 라운드 결과 / 每轮游戏结果</h2>
+      </div>
+      <ul class="history-list" id="history-list">
+        <li class="history-empty" id="history-empty">아직 게임 기록이 없습니다 / 暂无游戏记录</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
